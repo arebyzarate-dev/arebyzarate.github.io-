@@ -65,7 +65,30 @@
       </div>
     </section>
   </main>
+<!-- NUEVA FUNCIÓN TAREA 5: VISTA PREVIA DE REGISTRO -->
+    <section class="register-preview container" id="registro" style="margin: 60px auto; padding: 40px; border: 2px dashed var(--purple); border-radius: 12px; background-color: var(--lavender);">
+      <div style="margin-bottom: 24px;">
+        <span style="display: inline-block; background: #ffcc00; color: #111; padding: 6px 12px; font-size: 12px; font-weight: 700; border-radius: 4px; margin-bottom: 12px; text-transform: uppercase;">
+          🚧 Función en desarrollo
+        </span>
+        <h2 style="margin: 0 0 10px; font: 600 2.2rem var(--font-display);">Crea tu cuenta en MercadoLearn</h2>
+        <p style="margin: 0; color: var(--muted); font-size: 14px;">Regístrate para guardar tus áreas favoritas de mercadotecnia (esta es una vista previa, los datos aún no se almacenan).</p>
+      </div>
 
+      <form class="appointment-form" id="form-registro" style="max-width: 500px;">
+        <label for="reg-nombre">Nombre completo</label>
+        <input id="reg-nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Juan Pérez" required>
+
+        <label for="reg-correo">Correo electrónico (para futuro inicio de sesión)</label>
+        <input id="reg-correo" name="correo" type="email" autocomplete="email" placeholder="juan@ejemplo.com" required>
+
+        <label for="reg-interes">Área de interés principal</label>
+        <input id="reg-interes" name="interes" type="text" placeholder="Ej. Publicidad, Redes Sociales, Ventas..." autocomplete="off">
+
+        <button class="button" type="submit">Crear mi cuenta</button>
+        <p class="form-note" id="reg-message" aria-live="polite">* La conexión con Supabase Auth se implementará en la próxima etapa.</p>
+      </form>
+    </section>
   <footer class="footer">
     <div class="container">MERCADOLEARN <span>Aprende. Crea. Conecta.</span></div>
   </footer>

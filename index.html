@@ -15,7 +15,7 @@
     <nav class="nav container" aria-label="Navegación principal">
       <a class="nav-link" href="index.html">Inicio</a>
       <a class="nav-link" href="descubre.html">Descubre más</a>
-      <a class="nav-link nav-cta" href="index.html#contacto">Agenda una cita ahora</a>
+      <a class="nav-link nav-cta" href="#registro">Agenda una cita ahora</a>
     </nav>
     <a class="brand" href="index.html" aria-label="MercadoLearn, inicio">
       <span>MERCADOLEARN</span><span class="brand-cart" aria-hidden="true">🛒</span>
@@ -36,19 +36,43 @@
         <img class="marketing-image" src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1000&q=85" alt="Ideas y materiales de marketing">
       </div>
 
-      <form class="appointment-form" id="cita">
-        <h2>Título del formulario</h2>
-        <label for="nombre">Tu nombre</label>
-        <input id="nombre" name="nombre" type="text" autocomplete="given-name" required>
-        <label for="apellidos">Apellidos</label>
-        <input id="apellidos" name="apellidos" type="text" autocomplete="family-name" required>
-        <label for="correo">Correo electrónico</label>
-        <input id="correo" name="correo" type="email" autocomplete="email" required>
-        <label for="mensaje">¿Qué te gustaría conocer?</label>
-        <textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos tus dudas..."></textarea>
-        <button class="button" type="submit">Enviar solicitud</button>
-        <p class="form-note" id="form-message" aria-live="polite">* Formulario de demostración; conecta un servicio para recibir respuestas.</p>
-      </form>
+      <!-- SECCIÓN TAREA 6: AUTENTICACIÓN Y DATOS CON SUPABASE -->
+      <div class="register-preview" id="registro" style="padding: 30px; border: 1px solid var(--line); border-radius: 12px; background-color: #faf9fb;">
+        
+        <div id="auth-section">
+          <h2 style="margin: 0 0 10px; font: 600 2rem var(--font-display);">Inicia sesión o Regístrate</h2>
+          <p style="margin: 0 0 20px; font-size: 13px; color: var(--muted);">Crea una cuenta para guardar tus áreas de mercadotecnia favoritas.</p>
+          
+          <form class="appointment-form" id="form-auth">
+            <label for="auth-correo">Correo electrónico</label>
+            <input id="auth-correo" type="email" required>
+            
+            <label for="auth-password">Contraseña</label>
+            <input id="auth-password" type="password" required>
+            
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+              <button class="button" type="submit" id="btn-login">Iniciar Sesión</button>
+              <button class="button" type="button" id="btn-register" style="background: var(--muted);">Registrarse</button>
+            </div>
+            <p class="form-note" id="auth-message" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div id="app-section" style="display: none;">
+          <h2 style="margin: 0 0 10px; font: 600 2rem var(--font-display);">Bienvenido a tu panel</h2>
+          <button class="button" type="button" id="btn-logout" style="margin-bottom: 20px; background: #c62828; font-size: 10px; padding: 8px 16px;">Cerrar Sesión</button>
+          
+          <form class="appointment-form" id="form-datos">
+            <label for="reg-interes">Guarda tu área de interés principal (Ej. Publicidad, Redes Sociales)</label>
+            <input id="reg-interes" type="text" required>
+            <button class="button" type="submit">Guardar Interés</button>
+            <p class="form-note" id="db-message" aria-live="polite"></p>
+          </form>
+
+          <h3 style="margin-top: 30px; font-size: 1.2rem;">Tus intereses guardados:</h3>
+          <ul id="lista-intereses" style="line-height: 1.6; font-size: 14px; padding-left: 20px;"></ul>
+        </div>
+      </div>
     </section>
 
     <section class="contact-section" id="contacto">
@@ -60,75 +84,24 @@
         </div>
         <div class="contact-details">
           <a href="mailto:hola@mercadolearn.com">hola@mercadolearn.com</a>
-          <a href="#cita">Solicitar información <span aria-hidden="true">↗</span></a>
+          <a href="#registro">Solicitar información <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
-<!-- SECCIÓN TAREA 6: AUTENTICACIÓN Y DATOS CON SUPABASE -->
-    <section class="register-preview container" id="registro" style="margin: 60px auto; padding: 40px; border: 1px solid var(--line); border-radius: 12px; background-color: #faf9fb;">
-      <div id="auth-section">
-        <h2 style="margin: 0 0 10px; font: 600 2.2rem var(--font-display);">Inicia sesión o Regístrate</h2>
-        <form class="appointment-form" id="form-auth" style="max-width: 500px;">
-          <label for="auth-correo">Correo electrónico</label>
-          <input id="auth-correo" type="email" required>
-          
-          <label for="auth-password">Contraseña</label>
-          <input id="auth-password" type="password" required>
-          
-          <div style="display: flex; gap: 10px;">
-            <button class="button" type="submit" id="btn-login">Iniciar Sesión</button>
-            <button class="button" type="button" id="btn-register" style="background: var(--muted);">Registrarse</button>
-          </div>
-          <p class="form-note" id="auth-message" aria-live="polite"></p>
-        </form>
-      </div>
 
-      <div id="app-section" style="display: none;">
-        <h2 style="margin: 0 0 10px; font: 600 2.2rem var(--font-display);">Bienvenido a tu panel</h2>
-        <button class="button" type="button" id="btn-logout" style="margin-bottom: 20px; background: #c62828;">Cerrar Sesión</button>
-        
-        <form class="appointment-form" id="form-datos" style="max-width: 500px;">
-          <label for="reg-interes">Guarda tu área de interés principal (Ej. Publicidad, Redes Sociales)</label>
-          <input id="reg-interes" type="text" required>
-          <button class="button" type="submit">Guardar Interés</button>
-          <p class="form-note" id="db-message" aria-live="polite"></p>
-        </form>
-
-        <h3 style="margin-top: 30px;">Tus intereses guardados:</h3>
-        <ul id="lista-intereses" style="line-height: 1.6;"></ul>
-      </div>
-    </section>
   <footer class="footer">
     <div class="container">MERCADOLEARN <span>Aprende. Crea. Conecta.</span></div>
   </footer>
 
-  <script>
-    // Demostración visual: no envía datos a ningún servidor.
-    document.querySelector("#cita").addEventListener("submit", function (event) {
-      event.preventDefault();
-      document.querySelector("#form-message").textContent =
-        "¡Gracias! Tu solicitud quedó registrada en esta demostración.";
-      this.reset();
-    });
-  </script>
-  <script>
-      // Demostración Tarea 5: Registro
-      document.querySelector("#form-registro").addEventListener("submit", function (event) {
-        event.preventDefault();
-        document.querySelector("#reg-message").textContent =
-          "¡Interfaz probada con éxito! El registro real se activará próximamente con Supabase.";
-        document.querySelector("#reg-message").style.color = "var(--purple)";
-        document.querySelector("#reg-message").style.fontWeight = "bold";
-        this.reset();
-      });
-    </script>
+  <!-- CLIENTE SUPABASE Y LÓGICA DE LA TAREA 6 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Configura tus credenciales aquí
-    const SUPABASE_URL = https://wsnfgfgstdcucxsnglxo.supabase.co/rest/v1/;
+    // La URL de Supabase JS requiere solo el dominio base, sin /rest/v1/
+    const SUPABASE_URL = 'https://wsnfgfgstdcucxsnglxo.supabase.co';
     const SUPABASE_KEY = 'sb_secret_sErGjPwYofy-E6IyCuQRPA_bUEtuYJx';
-    const supabase = supabase.createClient(https://wsnfgfgstdcucxsnglxo.supabase.co/rest/v1/L, sb_secret_sErGjPwYofy-E6IyCuQRPA_bUEtuYJx);
+    
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const authSection = document.getElementById('auth-section');
     const appSection = document.getElementById('app-section');
@@ -151,56 +124,104 @@
 
     // Registro
     document.getElementById('btn-register').addEventListener('click', async () => {
+      authMessage.textContent = "Procesando...";
+      authMessage.style.color = "var(--muted)";
       const email = document.getElementById('auth-correo').value;
       const password = document.getElementById('auth-password').value;
-      const { error } = await supabase.auth.signUp({ email, password });
-      authMessage.textContent = error ? error.message : 'Registro exitoso. Revisa tu correo o inicia sesión.';
+      
+      if (!email || !password) {
+        authMessage.textContent = "Por favor, ingresa correo y contraseña.";
+        authMessage.style.color = "red";
+        return;
+      }
+
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      
+      if (error) {
+        authMessage.textContent = error.message;
+        authMessage.style.color = "red";
+      } else {
+        authMessage.textContent = 'Registro exitoso. Ya puedes iniciar sesión (o revisa tu correo si requiere confirmación).';
+        authMessage.style.color = "green";
+      }
     });
 
     // Login
     document.getElementById('form-auth').addEventListener('submit', async (e) => {
       e.preventDefault();
+      authMessage.textContent = "Iniciando sesión...";
+      authMessage.style.color = "var(--muted)";
+      
       const email = document.getElementById('auth-correo').value;
       const password = document.getElementById('auth-password').value;
+      
       const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) authMessage.textContent = error.message;
-      else checkSession();
+      
+      if (error) {
+        authMessage.textContent = "Error al iniciar sesión: " + error.message;
+        authMessage.style.color = "red";
+      } else {
+        authMessage.textContent = "";
+        document.getElementById('form-auth').reset();
+        checkSession();
+      }
     });
 
     // Logout
     document.getElementById('btn-logout').addEventListener('click', async () => {
       await supabase.auth.signOut();
+      listaIntereses.innerHTML = ''; // Limpiar lista al salir
       checkSession();
     });
 
-    // Guardar datos
+    // Guardar datos en tabla "intereses"
     document.getElementById('form-datos').addEventListener('submit', async (e) => {
       e.preventDefault();
+      dbMessage.textContent = "Guardando...";
+      dbMessage.style.color = "var(--muted)";
+      
       const area = document.getElementById('reg-interes').value;
       const { data: { user } } = await supabase.auth.getUser();
+      
       const { error } = await supabase.auth.from('intereses').insert([{ user_id: user.id, area: area }]);
+      
       if (error) {
-        dbMessage.textContent = error.message;
+        dbMessage.textContent = "Error al guardar: Asegúrate de haber creado la tabla 'intereses' en Supabase.";
+        dbMessage.style.color = "red";
+        console.error(error);
       } else {
-        dbMessage.textContent = 'Guardado correctamente.';
+        dbMessage.textContent = 'Interés guardado correctamente.';
+        dbMessage.style.color = "green";
         document.getElementById('reg-interes').value = '';
         cargarIntereses();
       }
     });
 
-    // Cargar datos
+    // Cargar datos del usuario
     async function cargarIntereses() {
       const { data, error } = await supabase.auth.from('intereses').select('area');
       listaIntereses.innerHTML = '';
-      if (data) {
+      
+      if (error) {
+        console.error("Error al cargar datos:", error);
+        return;
+      }
+      
+      if (data && data.length > 0) {
         data.forEach(item => {
           const li = document.createElement('li');
           li.textContent = item.area;
           listaIntereses.appendChild(li);
         });
+      } else {
+        const li = document.createElement('li');
+        li.textContent = "Aún no has guardado ninguna área.";
+        li.style.color = "var(--muted)";
+        listaIntereses.appendChild(li);
       }
     }
 
+    // Inicializar comprobación de sesión
     checkSession();
   </script>
 </body>

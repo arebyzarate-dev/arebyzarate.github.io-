@@ -102,5 +102,16 @@
       this.reset();
     });
   </script>
+  <script>
+      // Demostración Tarea 5: Registro
+      document.querySelector("#form-registro").addEventListener("submit", function (event) {
+        event.preventDefault();
+        document.querySelector("#reg-message").textContent =
+          "¡Interfaz probada con éxito! El registro real se activará próximamente con Supabase.";
+        document.querySelector("#reg-message").style.color = "var(--purple)";
+        document.querySelector("#reg-message").style.fontWeight = "bold";
+        this.reset();
+      });
+    </script>
 </body>
 </html>
